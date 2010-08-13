@@ -125,3 +125,29 @@ function playNextSentence() {
     prefetchAudio(this.sentences[this.sentenceNum], this.format);
 }
 </code></pre>
+
+h2. renderAudio.py
+<pre><code>
+#!/usr/bin/python
+
+"""This script takes a string and adds it to the text-to-speech work queue"""
+
+import sqlite3
+import cgi
+import hashlib
+
+form = cgi.FieldStorage()
+
+string = form['string'] #todo: handle errors
+format = form['format']
+
+conn = sqlite3.connect('tts-work-queue.sqlite')
+c = conn.cursor()
+
+jobId = hashlib.md5(string) + '.' + format
+
+t = (jobId, string, format, 'waiting', timestamp)
+c.execute("""insert into queue values (?, ?, ?, ?, ?)""", t)
+conn.commit()
+c.close()
+</code></pre>
