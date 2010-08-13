@@ -1,3 +1,3 @@
-Welcome to the bookreader wiki!
+Welcome to the Internet Archive BookReader wiki!
 
-Documentation is included in the "OpenLibrary docs":http://openlibrary.org/dev/docs/bookreader
+Documentation is included in the "OpenLibrary Developer Docs":http://openlibrary.org/dev/docs/bookreader
