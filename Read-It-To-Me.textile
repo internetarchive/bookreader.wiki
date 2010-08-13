@@ -48,13 +48,11 @@ function startSpeaking(startPage) {
 h2. prefetchAudio()
 
 prefetchAudio() passes a string to a web service to be rendered by a Linux Text-to-Speech engine, and returns immediately.
-<pre>
-<code>
+<pre><code>
 BookReader.prototype.prefetchAudio = function(string, format) {
     //use jquery.ajax to call a web service that renders a string into an mp3 or ogg
 
     //TODO: handle errors
     $.get('renderAudio.py',  {str:"This is some sample text to speak.", format:"mp3"});
 }
-</code>
-</pre>
+</code></pre>
