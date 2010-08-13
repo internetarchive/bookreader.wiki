@@ -127,6 +127,7 @@ function playNextSentence() {
 </code></pre>
 
 h2. renderAudio.py
+
 <pre><code>
 #!/usr/bin/python
 
@@ -150,4 +151,40 @@ t = (jobId, string, format, 'waiting', timestamp)
 c.execute("""insert into queue values (?, ?, ?, ?, ?)""", t)
 conn.commit()
 c.close()
+</code></pre>
+
+
+h2. getAudio.py
+<pre><code>
+
+#!/usr/bin/python
+
+"""
+This script issues a 302 redirect to a tts audio file, if it has already been
+rendered by ttsWorker.py. If the audio file is still processing, this script
+will poll the db for the file every five seconds, for up to thirty seconds.
+"""
+
+import cgi
+import sqlite3
+
+conn = sqlite3.connect('ttsQueue.sqlite3')
+
+c = conn.cursor()
+
+form = cgi.FieldStorage()
+jobId = form['id']
+t=(jobId, )
+
+for i in range(5):
+
+    c.execute('select * from queue where jobId=?', t)
+
+    row = c.fetchone()
+    status = row[3];
+
+    if 'processed' == status:
+        redirect(jobId)
+    else:
+        time.sleep(5)
 </code></pre>
