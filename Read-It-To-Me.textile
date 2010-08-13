@@ -1,4 +1,4 @@
-h2. Pseudocode
+
 Pseudocode for proposed read-it-to-me feature:
 <pre>
 <code>
