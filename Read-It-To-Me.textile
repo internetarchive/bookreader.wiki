@@ -1,0 +1,15 @@
+Pseudocode for proposed read-it-to-me feature:
+<pre>
+<code>
+function startSpeaking(startPage) {
+    for (page= startPage; page<numPages; page++) {
+        text = getTextForPage(page);
+        for each *sentence in page) {
+            highlight(sentence)
+            mp3 = getAudio(sentence)
+            playAudio(mp3)
+        }
+    }
+}
+</code>
+</pre>
