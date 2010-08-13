@@ -219,3 +219,20 @@ while true:
                 updateDb(jobId)
         time.sleep(0.5)
 </code></pre>
+
+h2. createTTSQueue.py
+
+<pre><code>
+#!/usr/bin/python
+
+"""
+This script creates the ttsQueue.sqlite3 db
+"""
+import sqlite3
+
+conn = sqlite3.connect('ttsQueue.sqlite3')
+c = conn.cursor()
+c.execute('''create table queue (jobId text, string text, format text, status text, timestamp integer)''')
+conn.commit()
+c.close()
+</code></pre>
