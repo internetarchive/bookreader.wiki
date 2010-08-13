@@ -136,21 +136,30 @@ h2. renderAudio.py
 import sqlite3
 import cgi
 import hashlib
+import time
 
 form = cgi.FieldStorage()
 
-string = form['string'] #todo: handle errors
-format = form['format']
+string = form.getvalue('string') #todo: handle errors
+format = form.getvalue('format')
 
-conn = sqlite3.connect('tts-work-queue.sqlite')
+print "Content-Type: text/html\n\n"
+print string
+print type(string)
+
+conn = sqlite3.connect('ttsQueue.sqlite3')
 c = conn.cursor()
 
-jobId = hashlib.md5(string) + '.' + format
+m = hashlib.md5()
+m.update(string)
+jobId = m.hexdigest() + '.' + format
 
+timestamp = int(time.time())
 t = (jobId, string, format, 'waiting', timestamp)
 c.execute("""insert into queue values (?, ?, ?, ?, ?)""", t)
 conn.commit()
 c.close()
+
 </code></pre>
 
 
