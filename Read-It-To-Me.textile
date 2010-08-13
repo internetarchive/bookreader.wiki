@@ -1,3 +1,4 @@
+h2. Pseudocode
 Pseudocode for proposed read-it-to-me feature:
 <pre>
 <code>
@@ -6,8 +7,8 @@ function startSpeaking(startPage) {
         text = getTextForPage(page);
         for each *sentence in page) {
             highlight(sentence)
-            mp3 = getAudio(sentence)
-            playAudio(mp3)
+            mp3Url = renderAudio(sentence)
+            playAudio(mp3Url)
         }
     }
 }
@@ -21,16 +22,26 @@ With prefetching of audio, the code might look like this:
 function startSpeaking(startPage) {
     for (page= startPage; page<numPages; page++) {
         text = getTextForPage(page);
-        cachedAudio = prefetchAudio(text)
+        prefetchAudio(text)
+        sleep(5)
         for each *sentence in page) {
             highlight(sentence)
-            if !(getCachedAudio(sentence)) {
-                mp3 = getAudio(sentence)
-            }
-            playAudio(mp3)
+            mp3Url = getCachedAudio(sentence))
+            playAudio(mp3Url)
             prefetchAudio(nextSentence)
         }
     }
+}
+</code>
+</pre>
+
+h2. prefetchAudio()
+
+prefetchAudio() passes a string to a web service to be rendered by a Linux Text-to-Speech engine, and returns immediately.
+<pre>
+<code>
+function prefetchAudio(string) {
+
 }
 </code>
 </pre>
