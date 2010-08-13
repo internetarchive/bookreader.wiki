@@ -189,3 +189,33 @@ for i in range(5):
     else:
         time.sleep(5)
 </code></pre>
+
+h2. ttsworker.py
+
+<pre><code>
+
+import sqlite3
+import commands
+import time
+
+conn = sqlite3.connect('tts-work-queue.sqlite')
+c = conn.cursor()
+
+def tts(string, format, jobId):
+        (status, output) = statucommands.getstatusoutput('echo' + string + ' | text2wave | lame -f - ' + jobId)
+        #if status != 0:
+                #error
+def updateDb():
+
+
+while true:
+        c.execute("select * from queue where status = 'waiting' limit 1")
+        row = c.fetchone()
+        if row is not None:
+                jobId = row[0]
+                string = row[1]
+                format = row[2]
+                tts(string, format, jobId)
+                updateDb(jobId)
+        time.sleep(0.5)
+</code></pre>
