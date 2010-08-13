@@ -56,3 +56,72 @@ BookReader.prototype.prefetchAudio = function(string, format) {
     $.get('renderAudio.py',  {str:"This is some sample text to speak.", format:"mp3"});
 }
 </code></pre>
+
+h2. speakAudio()
+
+<pre><code>
+function speakAudio(string, format) {
+    md5 = hex_md5(string);   
+    url = 'http://tts.archive.org/getAudio.py?id=' + md5 + '&format=' + format
+
+    //soundmanager2 call to play the mp3/ogg file specified by url
+    var mySound = soundManager.createSound({
+    id: 'someSound',
+    url: url,
+    volume: 50,
+    onfinish: playNextSentence()
+});
+mySound.play();  
+}
+</code></pre>
+
+
+h2. startSpeaking
+
+<pre><code>
+function startSpeaking(startPage) {
+    this.audioFormat = getPreferredAudioFormat();
+    showDialog("starting audio engine...");
+
+    text = getTextForPage(startPage);
+    //prefetch
+    for (i=0; i<5; i++) {
+        sentence = getSentence(i);
+        prefetchAudio(sentence, audioFormat)
+    }
+
+    sleep(5);
+
+    this.isSpeaking = true;
+    this.speakingSentence = 0;
+    this.speakingLeaf = startLeaf;
+    this.sentences = getSentencesForText(text)
+    playNextSentence();
+}
+</code></pre>
+
+
+h2. playNextSentence
+
+<pre><code>
+
+function playNextSentence() {
+
+    renderAudio(this.sentences[this.speakingSentence]);
+
+    this.speakingSentence++;
+
+    if (endofPage()) {
+        this.speakingLeaf++;
+        if (this.speakingLeaf >= this.numPages) {
+            stopSpeaking();
+            return;
+        }
+        this.speakingSentence = 0;
+        text = getTextForPage(this.speakingLeaf);
+        this.sentences = getSentencesForText(text);
+    }
+
+    prefetchAudio(this.sentences[this.sentenceNum], this.format);
+}
+</code></pre>
