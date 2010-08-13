@@ -2,7 +2,7 @@ We will use "SoundManager2":http://www.schillmania.com/projects/soundmanager2/ t
 <pre><code>
 var aSoundObject = soundManager.createSound({
  id:'mySound2',
- url:'../mpc/audio/CHINA_1.mp3'
+ url:'http://tts.archive.org/foo.mp3'
 });
 aSoundObject.play();
 </code></pre>
