@@ -1,1 +1,3 @@
 Welcome to the bookreader wiki!
+
+Documentation is included in the "OpenLibrary docs":http://openlibrary.org/dev/docs/bookreader
