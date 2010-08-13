@@ -1,4 +1,4 @@
-We will use "SoundManager2":http://www.schillmania.com/projects/soundmanager2/ to play mp3s and ogg files. The API looks like this:
+We will use [SoundManager2](http://www.schillmania.com/projects/soundmanager2/) to play mp3s and ogg files. The API looks like this:
 <pre><code>
 var aSoundObject = soundManager.createSound({
  id:'mySound2',
@@ -7,7 +7,7 @@ var aSoundObject = soundManager.createSound({
 aSoundObject.play();
 </code></pre>
 
-h2. Pseudocode
+## Pseudocode
 
 Pseudocode for proposed read-it-to-me feature:
 <pre>
@@ -45,7 +45,7 @@ function startSpeaking(startPage) {
 </code>
 </pre>
 
-h2. prefetchAudio()
+## prefetchAudio()
 
 prefetchAudio() passes a string to a web service to be rendered by a Linux Text-to-Speech engine, and returns immediately.
 <pre><code>
@@ -57,7 +57,7 @@ BookReader.prototype.prefetchAudio = function(string, format) {
 }
 </code></pre>
 
-h2. speakAudio()
+## speakAudio()
 
 <pre><code>
 function speakAudio(string, format) {
@@ -76,7 +76,7 @@ mySound.play();
 </code></pre>
 
 
-h2. startSpeaking
+## startSpeaking
 
 <pre><code>
 function startSpeaking(startPage) {
@@ -101,7 +101,7 @@ function startSpeaking(startPage) {
 </code></pre>
 
 
-h2. playNextSentence
+## playNextSentence
 
 <pre><code>
 
@@ -126,7 +126,7 @@ function playNextSentence() {
 }
 </code></pre>
 
-h2. renderAudio.py
+## renderAudio.py
 
 <pre><code>
 #!/usr/bin/python
@@ -199,7 +199,7 @@ for i in range(5):
         time.sleep(5)
 </code></pre>
 
-h2. ttsworker.py
+## ttsworker.py
 
 <pre><code>
 
