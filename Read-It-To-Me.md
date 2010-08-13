@@ -1,17 +1,17 @@
 We will use [SoundManager2](http://www.schillmania.com/projects/soundmanager2/) to play mp3s and ogg files. The API looks like this:
-<code>
+```js
 var aSoundObject = soundManager.createSound({
  id:'mySound2',
  url:'http://tts.archive.org/foo.mp3'
 });
 aSoundObject.play();
-</code>
+```
 
 ## Pseudocode
 
 Pseudocode for proposed read-it-to-me feature:
 
-<code>
+```js
 function startSpeaking(startPage) {
     for (page= startPage; page<numPages; page++) {
         text = getTextForPage(page);
@@ -22,11 +22,11 @@ function startSpeaking(startPage) {
         }
     }
 }
-</code>
+```
 
 With prefetching of audio, the code might look like this:
 
-<code>
+```js
 function startSpeaking(startPage) {
     for (page= startPage; page<numPages; page++) {
         text = getTextForPage(page);
@@ -40,43 +40,43 @@ function startSpeaking(startPage) {
         }
     }
 }
-</code>
+```
 
 
 ## prefetchAudio()
 
 prefetchAudio() passes a string to a web service to be rendered by a Linux Text-to-Speech engine, and returns immediately.
-<code>
+```js
 BookReader.prototype.prefetchAudio = function(string, format) {
     //use jquery.ajax to call a web service that renders a string into an mp3 or ogg
 
     //TODO: handle errors
     $.get('renderAudio.py',  {str:"This is some sample text to speak.", format:"mp3"});
 }
-</code>
+```
 
 ## speakAudio()
 
-<code>
+```js
 function speakAudio(string, format) {
     md5 = hex_md5(string);   
     url = 'http://tts.archive.org/getAudio.py?id=' + md5 + '&format=' + format
 
     //soundmanager2 call to play the mp3/ogg file specified by url
     var mySound = soundManager.createSound({
-    id: 'someSound',
-    url: url,
-    volume: 50,
-    onfinish: playNextSentence()
-});
-mySound.play();  
+        id: 'someSound',
+        url: url,
+        volume: 50,
+        onfinish: playNextSentence()
+    });
+    mySound.play();  
 }
-</code>
+```
 
 
 ## startSpeaking
 
-<code>
+```js
 function startSpeaking(startPage) {
     this.audioFormat = getPreferredAudioFormat();
     showDialog("starting audio engine...");
@@ -96,12 +96,12 @@ function startSpeaking(startPage) {
     this.sentences = getSentencesForText(text)
     playNextSentence();
 }
-</code>
+```
 
 
 ## playNextSentence
 
-<code>
+```js
 
 function playNextSentence() {
 
@@ -122,11 +122,11 @@ function playNextSentence() {
 
     prefetchAudio(this.sentences[this.sentenceNum], this.format);
 }
-</code>
+```
 
 ## renderAudio.py
 
-<code>
+```py
 #!/usr/bin/python
 
 """This script takes a string and adds it to the text-to-speech work queue"""
@@ -158,13 +158,12 @@ c.execute("""insert into queue values (?, ?, ?, ?, ?)""", t)
 conn.commit()
 c.close()
 
-</code>
+```
 
 
 ## getAudio.py
 
-<code>
-
+```py
 #!/usr/bin/python
 
 """
@@ -195,12 +194,11 @@ for i in range(5):
         redirect(jobId)
     else:
         time.sleep(5)
-</code>
+```
 
 ## ttsworker.py
 
-<code>
-
+```py
 import sqlite3
 #from subprocess import Popen, PIPE
 import commands
@@ -247,11 +245,11 @@ while True:
 		print 'waiting for task'
 	time.sleep(0.5)
 
-</code>
+```
 
 ## createTTSQueue.py
 
-<code>
+```py
 #!/usr/bin/python
 
 """
@@ -269,5 +267,4 @@ c.execute('''create table queue (jobId text primary key, string text, format tex
 
 conn.commit()
 c.close()
-
-</code>
+```
