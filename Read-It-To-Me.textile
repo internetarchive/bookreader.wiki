@@ -13,3 +13,24 @@ function startSpeaking(startPage) {
 }
 </code>
 </pre>
+
+With prefetching of audio, the code might look like this:
+
+<pre>
+<code>
+function startSpeaking(startPage) {
+    for (page= startPage; page<numPages; page++) {
+        text = getTextForPage(page);
+        cachedAudio = prefetchAudio(text)
+        for each *sentence in page) {
+            highlight(sentence)
+            if !(getCachedAudio(sentence)) {
+                mp3 = getAudio(sentence)
+            }
+            playAudio(mp3)
+            prefetchAudio(nextSentence)
+        }
+    }
+}
+</code>
+</pre>
