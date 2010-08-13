@@ -204,29 +204,51 @@ h2. ttsworker.py
 <pre><code>
 
 import sqlite3
+#from subprocess import Popen, PIPE
 import commands
 import time
+import pipes
 
-conn = sqlite3.connect('tts-work-queue.sqlite')
+audioDir = '/var/www/audio'
+
+conn = sqlite3.connect('ttsQueue.sqlite3')
 c = conn.cursor()
 
 def tts(string, format, jobId):
-        (status, output) = statucommands.getstatusoutput('echo' + string + ' | text2wave | lame -f - ' + jobId)
-        #if status != 0:
-                #error
-def updateDb():
+	#todo: deal with ogg format
+	path = '%s/%s' % (audioDir, jobId) #jobid is hash.mp3 or hash.ogg
+	cmd = 'echo ' + pipes.quote(string) + ' | text2wave | lame -f - ' + path
+	print cmd
+	(status, output) = commands.getstatusoutput(cmd)
+	#p1 = Popen(['echo', string], stdout=PIPE)
+	#p2 = Popen(['text2wave'], stdout=PIPE)
+	#p3 = Popen(['lame', '-f', '-', 'path'], stdout=PIPE)
+	#(stdoutdata, stderrdata) = p3.communicate()
+	#print '  got ' + stdoutdata
+	#if status != 0:
+		#error
 
+def updateDb(jobId):
+	t = ('done', jobId )
+	c.execute("""update queue set status=? where jobId=?""", t)
+	conn.commit()
 
-while true:
-        c.execute("select * from queue where status = 'waiting' limit 1")
-        row = c.fetchone()
-        if row is not None:
-                jobId = row[0]
-                string = row[1]
-                format = row[2]
-                tts(string, format, jobId)
-                updateDb(jobId)
-        time.sleep(0.5)
+while True:
+	c.execute("select * from queue where status = 'waiting' limit 1")
+	row = c.fetchone()
+	if row is not None:
+		jobId = row[0]
+		string = row[1]
+		format = row[2]
+
+		print 'got job ' + jobId
+
+		tts(string, format, jobId)
+		updateDb(jobId)
+	else:
+		print 'waiting for task'
+	time.sleep(0.5)
+
 </code></pre>
 
 h2. createTTSQueue.py
@@ -237,11 +259,17 @@ h2. createTTSQueue.py
 """
 This script creates the ttsQueue.sqlite3 db
 """
+
+
 import sqlite3
 
 conn = sqlite3.connect('ttsQueue.sqlite3')
+
 c = conn.cursor()
-c.execute('''create table queue (jobId text, string text, format text, status text, timestamp integer)''')
+
+c.execute('''create table queue (jobId text primary key, string text, format text, status text, timestamp integer)''')
+
 conn.commit()
 c.close()
+
 </code></pre>
