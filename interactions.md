@@ -1,4 +1,4 @@
-Oct2010 release should support a few more interactions.. From http://home.us.archive.org/~georgeo/ia/bookreader/bookreader-interactions.html
+Oct2010 release should support a few more interactions.. From [george](http://home.us.archive.org/~georgeo/ia/bookreader/bookreader-interactions.html):
 
 <table width="100%" border="0" cellspacing="5" cellpadding="5">
     <tr>
@@ -54,11 +54,11 @@ Oct2010 release should support a few more interactions.. From http://home.us.arc
         <td><ul>
             <li>1 page: Browser scroll bar</li>
             <li>2 page: Click leaf edges</li>
-            <li>+ Use &quot;Book Nav&quot; navi element</li>
+            <li>+ Use "Book Nav" navi element</li>
         </ul></td>
         <td><ul>
             <li>Scroll bar</li>
-            <li>+ Use &quot;Book Nav&quot; navi element</li>
+            <li>+ Use "Book Nav" navi element</li>
         </ul></td>
     </tr>
     <tr>
@@ -85,6 +85,6 @@ Oct2010 release should support a few more interactions.. From http://home.us.arc
             <li>Bookmark</li>
             <li>etc</li>
         </ul></td>
-        <td>&nbsp;</td>
+        <td> </td>
     </tr>
 </table>
