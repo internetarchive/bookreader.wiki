@@ -1,3 +1,14 @@
+The Internet Archive BookReader now has a real-time Text-To-Speech (TTS) feature to better support our print-disabled users.
+
+## Tools
+
+These tools are used to implement the TTS feature:
+
+* `Festival` and its `text2wave` utility for speech synthesis
+* `oggenc`, which is part of `vorbis-tools`, for converting wav files to ogg vorbis format for Firefox
+* `ffmpeg` to convert wav files to mp3 format for webkit and flash-enabled browsers
+* SoundManager2, which provides a consistent audio API across HTML5 and and flash-enabled browsers
+
 We will use [SoundManager2](http://www.schillmania.com/projects/soundmanager2/) to play mp3s and ogg files. The API looks like this:
 ```js
 var aSoundObject = soundManager.createSound({
