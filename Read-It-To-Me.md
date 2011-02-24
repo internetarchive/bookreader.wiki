@@ -11,6 +11,7 @@ These tools are used to implement the TTS feature:
 
 ## Code
 
-* The javascript functions that implement TTS are in [BookReader.js](https://github.com/openlibrary/bookreader/blob/master/BookReader/BookReader.js). In particular, see the `ttsStart()`, `ttsPlay()`, and `ttsNextChunk()` functions.
+* [BookReader.js](https://github.com/openlibrary/bookreader/blob/master/BookReader/BookReader.js) contains the BookReader TTS code.
+** In particular, see the `ttsStart()`, `ttsPlay()`, and `ttsNextChunk()` functions.
 * [BookReaderGetText.py](https://github.com/openlibrary/bookreader/blob/master/BookReaderIA/datanode/BookReaderGetText.py) returns a chunk of OCRed text to feed to the TTS engine.
 * [BookReaderGetTTS.php](https://github.com/openlibrary/bookreader/blob/master/BookReaderIA/datanode/BookReaderGetTTS.php) takes a text string and produces mp3 or ogg audio data.
