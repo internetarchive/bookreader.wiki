@@ -125,7 +125,7 @@ class BookReader {
 
     init() {
         // OLD:
-        // jQuery changes the `this` object though!
+        // jQuery (and many addEventListener calls) change the `this` object!
         // This will silently set the wrong variable, meaning you
         // will now have to spend a bunch of time debugging a run-
         // time issue 😭
