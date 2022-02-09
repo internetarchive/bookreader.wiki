@@ -4,7 +4,7 @@ There are a few small holes left for us to do in modernizing the codebase. Our e
 
 The score is computed by the following checks. The way this list works, is a JS file starts with score 0.0 . For every sub item it meets (e.g. Using const/let), it wins points. If it wins all the es5 points, then and only then does it cross the score 1.0 threshold, and can start winning points for es6. Note each point is further explained below.
 
-* **score 0.0**: es5
+* **score 0.0**: ES5
     * **+0.2**: Uses `const`/`let` instead of `var`
     * **+0.2**: Uses `class` instead of `prototype` manipulation
     * **+0.2**: Uses arrow functions (`() => {}`) instead of `self = this`
