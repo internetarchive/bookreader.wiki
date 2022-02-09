@@ -70,7 +70,7 @@ class TextSelectionPlugin {
     customMethod() { /** ... */ }
 }
 
-export class BookReaderWithTextSelectionPlugin extends BookReader {
+export class BookReaderWithTextSelectionPlugin extends window.BookReader {
   init() {
     const options = Object.assign({}, DEFAULT_OPTIONS, this.options.plugins.textSelection);
     if (options.enabled) {
@@ -89,7 +89,7 @@ window.BookReader = BookReaderWithTextSelectionPlugin;
 Whereas previously you might something like, which you can see in many of the older plugins:
 
 ```js
-BookReader.prototype.init = (function (super_) {
+window.BookReader.prototype.init = (function (super_) {
   return function () {
       super_.call(this);
       if (this.options.enableTextSelection) {
@@ -98,7 +98,7 @@ BookReader.prototype.init = (function (super_) {
   };
 })(BookReader.prototype.init);
 
-BookReader.prototype.textSelCustomMethod = function() { /** ... */ };
+window.BookReader.prototype.textSelCustomMethod = function() { /** ... */ };
 ```
 
 
